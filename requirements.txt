@@ -1,0 +1,9 @@
+# Runtime dependencies, pinned to the versions this project was tested with (Python 3.12).
+fastapi==0.168.1
+uvicorn==0.57.0
+python-multipart==0.0.34
+pandas==3.0.6
+numpy==2.5.4
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0

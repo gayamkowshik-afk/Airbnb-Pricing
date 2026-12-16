@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PriceLab · Airbnb pricing studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">🏠</span> PriceLab <small>Airbnb dynamic pricing studio</small></div>
+    <label class="cur">Currency <input id="currency" value="$" maxlength="4" size="3" aria-label="Currency symbol"></label>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Steps">
+    <button role="tab" data-tab="data" class="active">1 · Data</button>
+    <button role="tab" data-tab="explore">2 · Explore</button>
+    <button role="tab" data-tab="train">3 · Train</button>
+    <button role="tab" data-tab="price">4 · Price a listing</button>
+  </nav>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main>
+    <!-- 1 DATA -->
+    <section id="tab-data" class="panel">
+      <div class="card">
+        <h2>Load listings</h2>
+        <p class="muted">Use the synthetic demo city, or upload files from
+          <a href="http://insideairbnb.com/get-the-data/" target="_blank" rel="noopener noreferrer">insideairbnb.com</a>.</p>
+        <div class="row">
+          <button id="btn-demo" class="primary">Use demo data</button>
+          <span class="muted">or</span>
+          <label class="file">listings.csv(.gz) <input type="file" id="file-listings" accept=".csv,.gz"></label>
+          <label class="file">calendar.csv(.gz) <small>(optional)</small> <input type="file" id="file-calendar" accept=".csv,.gz"></label>
+          <button id="btn-upload">Upload &amp; clean</button>
+        </div>
+      </div>
+      <div id="data-out"></div>
+    </section>
+
+    <!-- 2 EXPLORE -->
+    <section id="tab-explore" class="panel" hidden>
+      <div id="explore-out"><p class="muted">Load data first.</p></div>
+    </section>
+
+    <!-- 3 TRAIN -->
+    <section id="tab-train" class="panel" hidden>
+      <div class="card">
+        <h2>Train and compare models</h2>
+        <p class="muted">Five models are compared on a validation set. The best is refit and scored <b>once</b> on a
+          held-out test set (60 % train · 20 % validation · 20 % test).</p>
+        <div class="row">
+          <label><input type="checkbox" id="quick" checked> Quick mode (smaller ensembles)</label>
+          <label>Seed <input type="number" id="seed" value="42" min="0" step="1"></label>
+          <button id="btn-train" class="primary">Train models</button>
+          <a id="btn-download" class="btn" href="#" hidden>Download model</a>
+        </div>
+        <div id="progress" class="progress" hidden><div class="bar" id="progress-bar"></div></div>
+        <p id="progress-msg" class="muted"></p>
+      </div>
+      <div id="train-out"></div>
+    </section>
+
+    <!-- 4 PRICE -->
+    <section id="tab-price" class="panel" hidden>
+      <div id="price-gate"><p class="muted">Train a model first (tab 3).</p></div>
+      <div id="price-form-wrap" hidden>
+        <div class="card">
+          <h2>Describe the listing</h2>
+          <form id="price-form" class="grid" autocomplete="off">
+            <label>Latitude <input name="latitude" type="number" step="any" required></label>
+            <label>Longitude <input name="longitude" type="number" step="any" required></label>
+            <label>Room type <select name="room_type"></select></label>
+            <label>Property type <select name="property_type"></select></label>
+            <label>Neighbourhood <select name="neighbourhood"></select></label>
+            <label>Guests <input name="accommodates" type="number" min="1" max="16" value="2"></label>
+            <label>Bedrooms <input name="bedrooms" type="number" min="0" max="12" step="1" value="1"></label>
+            <label>Beds <input name="beds" type="number" min="0" max="20" step="1" value="1"></label>
+            <label>Bathrooms <input name="bathrooms" type="number" min="0" max="10" step="0.5" value="1"></label>
+            <label>Minimum nights <input name="minimum_nights" type="number" min="1" max="365" value="2"></label>
+            <label>Number of reviews <input name="number_of_reviews" type="number" min="0" max="10000" value="10"></label>
+            <label>Review rating (0 = none) <input name="review_scores_rating" type="number" min="0" max="5" step="0.1" value="4.8"></label>
+            <label>Days available / year <input name="availability_365" type="number" min="0" max="365" value="200"></label>
+            <label>Your current price (optional) <input name="current_price" type="number" min="0" step="1" placeholder="0 = skip"></label>
+            <label class="check"><input name="superhost" type="checkbox"> Superhost</label>
+          </form>
+          <fieldset class="amen"><legend>Amenities</legend><div id="amenities"></div></fieldset>
+          <button id="btn-predict" class="primary">Estimate price</button>
+          <span id="predict-msg" class="muted"></span>
+        </div>
+        <div id="price-out"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted">Estimates are statistical patterns in historical listings, not guarantees.
+    Not affiliated with Airbnb, Inc. · <a href="/api/docs">API docs</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
